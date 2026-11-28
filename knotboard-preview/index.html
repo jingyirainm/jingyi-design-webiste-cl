@@ -126,9 +126,9 @@ body.kb-full .kb .ov{display:none}
 .kb .ov-screens .ghead .d2{max-width:none}
 /* carousel */
 .kb .ov-stage{position:relative;aspect-ratio:16/9;border-radius:clamp(20px,2.4vw,32px);overflow:hidden;background:linear-gradient(135deg,#eef9c8,#cfee7a 55%,#a9da54);box-shadow:0 40px 90px -40px rgba(80,130,20,.55)}
-.kb .ov-sl{position:absolute;left:50%;top:50%;width:84%;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -24px rgba(20,40,0,.45);transform:translate(-50%,-46%) scale(.94);opacity:0;transition:transform .9s var(--ease),opacity .7s var(--ease)}
-.kb .ov-sl.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.kb .ov-sl img{width:100%;height:100%;object-fit:cover;object-position:left top}
+.kb .ov-sl{position:absolute;inset:6% 5%;display:grid;place-items:center;transform:translateY(4%) scale(.96);opacity:0;transition:transform .9s var(--ease),opacity .7s var(--ease)}
+.kb .ov-sl.on{opacity:1;transform:none}
+.kb .ov-sl img{width:auto;height:auto;max-width:100%;max-height:100%;border-radius:12px;background:#fff;box-shadow:0 30px 60px -24px rgba(20,40,0,.45)}
 .kb .ov-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;margin-top:18px}
 .kb .ov-tabs button{all:unset;cursor:pointer;position:relative;padding:7px 0;font:500 14px/1 var(--sans);color:var(--mute);transition:color .3s}
 .kb .ov-tabs button::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1.5px;background:var(--ink)}
@@ -176,7 +176,7 @@ body.kb-full .kb .ov{display:none}
 .kb .ov-cta button.btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:.5em;font:500 15px/1 var(--sans);padding:15px 24px;border-radius:99px;background:var(--ink);color:#fff;box-shadow:0 12px 28px -12px rgba(0,0,0,.45);transition:transform .3s var(--ease)}
 .kb .ov-cta button.btn:hover{transform:translateY(-2px)}
 @media (max-width:900px){.kb .ov-nums,.kb .ov-role{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
-@media (max-width:760px){.kb .ov-bento,.kb .ov-ai3{grid-template-columns:1fr}.kb .ov-sl{width:92%}.kb .ov-seg .x{display:none}.kb .ov-tile .t::after{opacity:1;transform:none}}
+@media (max-width:760px){.kb .ov-bento,.kb .ov-ai3{grid-template-columns:1fr}.kb .ov-seg .x{display:none}.kb .ov-tile .t::after{opacity:1;transform:none}}
 @media (max-width:767px){body.mobile.case-mode .main .kb .ov-tile b,body.mobile.case-mode .main .kb .ov-role b{font-family:var(--serif)!important;font-weight:400!important;font-size:24px!important;line-height:1.1!important}body.mobile.case-mode .main .kb .ov-nums b{font-family:var(--serif)!important;font-size:44px!important}}
 /* MANIFESTO */
 .kb .sec{padding-block:clamp(80px,10vw,150px);scroll-margin-top:90px}
