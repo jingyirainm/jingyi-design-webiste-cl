@@ -16,7 +16,7 @@
   +'#jz-intro.out{opacity:0;transform:translateY(-6%);pointer-events:none}'
   +'#jz-intro .vig{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 160px 40px rgba(255,255,255,.75);z-index:3}'
   +'#jz-intro .scene{position:absolute;inset:0;z-index:1}'
-  +'#jz-intro .rail{position:absolute;left:52%;top:42%;width:0;height:0}'
+  +'#jz-intro .rail{position:absolute;left:50%;top:40%;width:0;height:0}'
   +'#jz-intro .c{position:absolute;left:0;top:0;width:var(--cw);height:calc(var(--cw)*1.32);margin:calc(var(--cw)*-.66) 0 0 calc(var(--cw)*-.5);border-radius:10px;transform-origin:50% 50%;overflow:hidden;will-change:transform,opacity;box-shadow:0 30px 60px -30px rgba(30,40,20,.35)}'
   +'#jz-intro .c img{width:100%;height:100%;object-fit:cover;display:block}'
   +'#jz-intro .c.g{background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(240,242,238,.35));backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);box-shadow:0 20px 50px -30px rgba(30,40,20,.25)}'
@@ -32,7 +32,7 @@
   +'#jz-intro .go:hover{background:#fff;transform:translateX(-50%) translateY(-2px)}'
   +'#jz-intro .go b{display:inline-block;margin-left:8px;font-weight:400;animation:jzb 1.8s ease-in-out infinite}'
   +'@keyframes jzb{50%{transform:translateY(3px)}}'
-  +'@media (max-width:760px){#jz-intro .rail{top:36%;left:47%}#jz-intro .txt{bottom:96px}}'
+  +'@media (max-width:760px){#jz-intro .rail{top:34%;left:48%}#jz-intro .txt{bottom:96px}}'
   +'@media (prefers-reduced-motion:reduce){#jz-intro .txt .w{transition:none}}';
   var st=d.createElement('style');st.textContent=css;d.head.appendChild(st);
 
@@ -63,9 +63,9 @@
     var off=((now-t0)/1000*sp)%span;
     cards.forEach(function(c,i){
       var p=((i*gap+off)%span)/span;          /* 0..1 along the diagonal, bottom-left -> top-right */
-      var x=(p-.5)*span, y=-(p-.5)*span*.32;
+      var x=(p-.5)*span, y=0;
       var a=Math.min(1,p/.1,(1-p)/.1);
-      c.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) perspective(1200px) rotateY(-30deg) rotateZ(-1deg)';
+      c.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) perspective(1200px) rotateY(-30deg) rotateZ(0deg)';
       c.style.opacity=Math.max(0,a).toFixed(3);
       c.style.zIndex=Math.round(p*1000);
     });
