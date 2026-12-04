@@ -32,10 +32,11 @@
   +'#jz-pick .g div{aspect-ratio:3/4;border-radius:8px;background-size:cover;background-position:center;cursor:pointer;border:2px solid transparent}#jz-pick .g div:hover{border-color:#141414}'
   +'#jz-pick .g .glass{background:linear-gradient(160deg,#fff,#e7e9e5);display:flex;align-items:center;justify-content:center;color:#666}'
   +'#jz-editor textarea{width:100%;height:90px;font:11px/1.4 ui-monospace,monospace;border:1px solid rgba(0,0,0,.12);border-radius:8px;padding:8px;margin-top:6px}'
+  +'#jz-editor,#jz-editor *,#jz-pick,#jz-pick *{cursor:auto!important}#jz-editor button,#jz-editor [data-pick],#jz-pick .g div,#jz-pick label,#jz-pick button{cursor:pointer!important}#jz-editor input[type=range]{cursor:grab!important}#jz-editor input[type=range]:active{cursor:grabbing!important}'+'#jz-editor input[type=range]{-webkit-appearance:none;appearance:none;height:22px;background:transparent;margin:0}'+'#jz-editor input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:#e3e3df}'+'#jz-editor input[type=range]::-moz-range-track{height:4px;border-radius:4px;background:#e3e3df}'+'#jz-editor input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6px;border-radius:50%;background:#141414;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}'+'#jz-editor input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#141414;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}'+'body.jz-editing .cd-dot,body.jz-editing .cd-halo{display:none!important}html.cd-on body.jz-editing,html.cd-on body.jz-editing *{cursor:auto}'
   +'@media (max-width:760px){#jz-editor{top:auto;left:8px;right:8px;width:auto;height:52vh}#jz-editor.min{transform:translateY(calc(100% - 46px))}}';
   var st=d.createElement('style');st.textContent=css;d.head.appendChild(st);
 
-  var P=d.createElement('div');P.id='jz-editor';d.body.appendChild(P);
+  var P=d.createElement('div');P.id='jz-editor';d.body.appendChild(P);d.body.classList.add('jz-editing');
   function push(){J.set(JSON.parse(JSON.stringify(cfg)))}
   function render(){
     var h='<header><b>Intro editor</b><button data-a="min" title="Hide panel">⇥</button></header><div class="bd">';
