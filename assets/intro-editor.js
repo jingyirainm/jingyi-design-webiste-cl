@@ -4,8 +4,9 @@
   var LIB=['assets/intro/knotboard.jpg','assets/intro/reelshort.jpg','assets/intro/somniloquy.jpg','assets/intro/hexagram.jpg','assets/intro/coreloop.jpg','assets/intro/addendum.jpg','assets/intro/vibe.jpg','assets/intro/bouquet.jpg','assets/intro/silverbloom.jpg'];
   ['aasignals-pink','aasignals-yellow','afterglow','cake-oclock','dollhouse','flower-stool','giant-flower','hearts','lamb','metal-bouquet','metal-chair','organza','peony','second-skin','silver-bloom','stone-garden','to-dream'].forEach(function(n){LIB.push('assets/projects/knotboard-v2/mood/'+n+'.jpg')});
   var cfg=JSON.parse(JSON.stringify(J.cfg()));
+  var RAT=[['','Shape: default'],['1.333','Portrait 3:4'],['1.25','Portrait 4:5'],['1','Square 1:1'],['0.75','Landscape 4:3'],['0.5625','Wide 16:9'],['img','Fit image']];
   var S=[['angle','Direction (line angle)',-60,60,1,'°'],['rotY','Card turn',-70,70,1,'°'],['rotZ','Card tilt',-30,30,1,'°'],
-    ['size','Card size',6,30,.5,'%'],['ratio','Card shape (h / w)',.6,1.8,.02,''],['spacing','Spacing',15,140,1,'%'],
+    ['size','Card size',6,30,.5,'%'],['ratio','Default shape (height ÷ width)',.5,1.8,.02,''],['spacing','Spacing',15,140,1,'%'],
     ['speed','Speed',-60,60,1,''],['x','Position X',10,90,1,'%'],['y','Position Y',10,90,1,'%'],['fade','Edge fade',0,40,1,'%'],
     ['radius','Corner radius',0,40,1,'px'],['glassBlur','Glass blur',0,40,1,'px']];
 
@@ -25,6 +26,7 @@
   +'#jz-editor .th{width:46px;height:58px;border-radius:6px;background:linear-gradient(160deg,#fff,#e7e9e5);border:1px solid rgba(0,0,0,.1);background-size:cover;background-position:center;cursor:pointer}'
   +'#jz-editor .it input[type=text]{width:100%;font:inherit;border:1px solid rgba(0,0,0,.12);border-radius:6px;padding:5px 7px}'
   +'#jz-editor .it .bt{display:flex;flex-direction:column;gap:3px}#jz-editor .it .bt button{padding:2px 7px;font-size:12px}'
+  +'#jz-editor .it select{width:100%;margin-top:5px;font:inherit;font-size:12px;border:1px solid rgba(0,0,0,.12);border-radius:6px;padding:4px 6px;background:#fff}'
   +'#jz-editor .it small{display:block;color:#888;font-size:11px;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
   +'#jz-pick{position:fixed;inset:0;z-index:2147483700;background:rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}'
   +'#jz-pick>div{width:min(720px,92vw);max-height:84vh;overflow:auto;background:#fff;border-radius:16px;padding:18px;font:13px "Diatype Variable",Inter,sans-serif}'
@@ -40,7 +42,7 @@
   function push(){J.set(JSON.parse(JSON.stringify(cfg)))}
   function render(){
     var h='<header><b>Intro editor</b><button data-a="min" title="Hide panel">⇥</button></header><div class="bd">';
-    h+='<h4>Presets</h4><div class="presets"><button data-p="flat">Horizontal</button><button data-p="rise">Diagonal ↗</button><button data-p="fan">Fan</button><button data-p="tight">Tight stack</button><button data-p="reset">Reset</button></div>';
+    h+='<h4>Presets</h4><div class="presets"><button data-p="flat">Horizontal</button><button data-p="rise">Diagonal ↗</button><button data-p="fan">Fan</button><button data-p="tight">Tight stack</button><button data-p="reset">Reset</button></div><div class="presets" style="margin-top:6px"><button data-o="1.333">All portrait</button><button data-o="0.75">All landscape</button><button data-o="mix">Mixed</button><button data-o="img">Fit images</button></div>';
     h+='<h4>Layout & motion</h4>';
     S.forEach(function(s){h+='<div class="row"><label>'+s[1]+'<i>'+(+cfg[s[0]]).toFixed(s[4]<1?2:0)+s[5]+'</i></label><input type="range" data-k="'+s[0]+'" min="'+s[2]+'" max="'+s[3]+'" step="'+s[4]+'" value="'+cfg[s[0]]+'"></div>'});
     h+='<div class="row"><label>Show labels on cards<input type="checkbox" data-k="labels"'+(cfg.labels?' checked':'')+'></label></div>';
@@ -48,7 +50,7 @@
     cfg.items.forEach(function(it,i){
       var src=it.img?(it.img.slice(0,5)==='data:'?'uploaded image':it.img.split('/').pop()):'frosted glass';
       h+='<div class="it"><div class="th" data-pick="'+i+'" title="Change image" style="'+(it.img?'background-image:url(&quot;'+it.img.replace(/"/g,'')+'&quot;)':'')+'"></div>'
-       +'<div><input type="text" data-l="'+i+'" value="'+(it.label||'').replace(/"/g,'&quot;')+'" placeholder="Label"><small>'+src+'</small></div>'
+       +'<div><input type="text" data-l="'+i+'" value="'+(it.label||'').replace(/"/g,'&quot;')+'" placeholder="Label">'+'<select data-r="'+i+'">'+RAT.map(function(x){return '<option value="'+x[0]+'"'+(String(it.ratio||'')===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select><small>'+src+'</small></div>'
        +'<div class="bt"><button data-up="'+i+'" title="Move up">↑</button><button data-dn="'+i+'" title="Move down">↓</button><button data-del="'+i+'" title="Remove">✕</button></div></div>';
     });
     h+='<div class="presets"><button data-a="addimg">+ Image card</button><button data-a="addglass">+ Glass card</button></div>';
@@ -64,6 +66,7 @@
       if(e.target.type==='range'){var s=S.filter(function(x){return x[0]===k})[0];e.target.previousElementSibling.querySelector('i').textContent=(+cfg[k]).toFixed(s[4]<1?2:0)+s[5]}
       push();out();return}
     if(e.target.dataset.l!==undefined){cfg.items[+e.target.dataset.l].label=e.target.value;push();out()}
+    if(e.target.dataset.r!==undefined){var it=cfg.items[+e.target.dataset.r],v=e.target.value;if(!v)delete it.ratio;else it.ratio=(v==='img'?'img':+v);push();out()}
   });
   P.addEventListener('click',function(e){
     var b=e.target.closest('button,[data-pick]');if(!b)return;var ds=b.dataset,I=cfg.items;
@@ -75,6 +78,7 @@
       if(ds.p==='fan')Object.assign(cfg,{angle:0,rotY:-55,rotZ:0,spacing:32,y:42});
       if(ds.p==='tight')Object.assign(cfg,{angle:0,rotY:-40,rotZ:0,spacing:24,y:42});
       push();render();return}
+    if(ds.o){I.forEach(function(it,k){if(ds.o==='mix')it.ratio=[1.333,0.75,1,0.5625,1.25][k%5];else it.ratio=(ds.o==='img'?'img':+ds.o)});push();render();return}
     if(ds.pick!==undefined){pick(+ds.pick);return}
     if(ds.up!==undefined){var i=+ds.up;if(i>0){I.splice(i-1,0,I.splice(i,1)[0]);push();render()}return}
     if(ds.dn!==undefined){var j=+ds.dn;if(j<I.length-1){I.splice(j+1,0,I.splice(j,1)[0]);push();render()}return}
