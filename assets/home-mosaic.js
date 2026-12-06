@@ -15,7 +15,7 @@
     [/cast(ing)?pool/i,         5, 8, 2, 1],
     [/addendum/i,               1, 6, 3, 1],
     [/vibe_painting/i,          7, 6, 3, 1, 'contain'],   // becomes A Meditation Practice
-    [/knot-?agent/i,            1, 8, 4, 1],   // becomes the live I Ching board (wide)
+    [/knot-?agent/i,            1, 8, 4, 1],   // 07: Cresvane app screens (wide)
     [/star-chair/i,             9, 4, 4, 1]
   ];
   const BANDS = [0.444, 0.38, 0.32, 0.413];   // band heights as a share of the card-group width
@@ -26,8 +26,8 @@
   const SWAP = [
     { re: /star-chair/i, n: 'Selection 3', m: 'AIGC Key Visual · Product', href: 'selection-3.html',
       html: '<img class="media" src="assets/media/star-chair.jpg" alt="Brushed-aluminium chair with a star cut-out" width="1000" height="1328">' },
-    { re: /knot-?agent/i, n: 'Yi', m: 'Consumer Mobile App', href: 'yi-daily-guidance.html',
-      html: '<div class="hm-embed"><img src="assets/projects/yi/yi-board-still-16x10.webp" data-yi-board="yi-app/board.html?v=20261118z" alt="Yi — five screens running" decoding="async"></div>' },
+    { re: /knot-?agent/i, n: 'Cresvane', m: 'Consumer Mobile App', href: 'https://jingyizhang.design/',
+      html: '<img class="media" src="assets/projects/cresvane/cresvane_app_screens.svg?v=1" alt="Cresvane — meditation app, three screens" width="1920" height="1350" decoding="async">' },
     { re: /vibe_painting/i, n: 'A Meditation Practice', m: 'Video Art / AI Generation', href: 'a-meditation-practice.html',
       html: '<video class="media" src="assets/media/314f6ba6360a_rainmelonzjy_72706_httpss.mj.runjAVvjQTTUvc_no_camera_moveme.mp4" poster="assets/media/2d52531b2869_rainmelonzjy_72706_httpss.webp" autoplay muted loop playsinline width="1168" height="784"></video>' }
   ];
