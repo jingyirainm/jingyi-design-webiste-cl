@@ -98,11 +98,11 @@
       '</div><div class="mh-floor"></div></div></div>' : '') +
     '<div class="mh-p2"><div class="mh-bg"></div><div class="mh-sheen"></div><div class="mh-grain"></div>' +
       '<h1 class="mh-hi" data-split data-d0=".7" data-step=".2">Hi, I am Jingyi</h1>' +
-      '<p class="mh-h" data-split data-d0="1.05" data-step=".2">A Product Designer who believes in usefulness, efficiency and simplicity.</p>' +
+      '<p class="mh-h" data-split data-d0="1.05" data-step=".2">A designer who believes in usefulness, efficiency, and simplicity.</p>' +
       '<div class="mh-flower" role="img" aria-label="Spark flower — tap to redraw"><svg viewBox="108.75 852.75 137 133" fill="none"><g class="mh-bloom"><g class="mh-sway">' + FLOWER + '</g></g></svg></div>' +
       '<div class="mh-copy">' +
-        '<p data-split data-d0="2.0" data-step=".14">I design and prototype AI-powered B2B/B2C SaaS for creative &amp; production workflow.<br>Currently working @ReelShort.</p>' +
-        '<p data-split data-d0="2.5" data-step=".14">I am also a visual designer &amp; art director through my studio practice @<a href="https://rainmelonstudio.com/" target="_blank" rel="noopener">Rainmelon Studio</a>.</p>' +
+        '<p data-split data-d0="2.0" data-step=".14">I design and ship SaaS and AI products from 0→1.<br>Currently Product Designer at <a href="https://www.reelshort.com/" target="_blank" rel="noopener">ReelShort</a>.</p>' +
+        '<p data-split data-d0="2.5" data-step=".14">Independent practice: building Knotboard, an AI-powered SaaS for creatives, and visual design &amp; art direction at <a href="https://rainmelonstudio.com/" target="_blank" rel="noopener">Rainmelon Studio</a>.<br>Work recognized by 10+ awards and publications.</p>' +
       '</div>' +
       '<button type="button" class="mh-scroll">Scroll to view more work<svg width="11" height="13" viewBox="0 0 11 13" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 1v11M1.3 7.8 5.5 12l4.2-4.2"/></svg></button>' +
     '</div>';

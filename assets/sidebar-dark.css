@@ -36,6 +36,7 @@
   .pin-left .side-intro{color:var(--sb-dim)!important}
   .pin-left .side-intro span{color:inherit!important}
   .pin-left .side-intro .si-hl,
+  .pin-left .side-intro .si-lb,
   .pin-left .side-intro a{color:var(--sb-fg)!important}
   .pin-left .side-intro a{text-decoration:underline;text-underline-offset:.18em}
 

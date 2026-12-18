@@ -23,6 +23,7 @@ html[data-theme="dark"] .nv::before{background:radial-gradient(closest-side,#1c5
 .side-intro{color:rgba(0,0,0,.5)}
 .side-intro .si-hl{color:#5e9c00}
 .side-intro a{color:#1d1b18;text-decoration:none}
+.side-intro .si-lb{color:#1d1b18}
 html[data-theme="dark"] .side-intro .si-hl{color:#8ACE00;filter:invert(1) hue-rotate(180deg)}
 @media (prefers-reduced-motion:reduce){.nv::before{transition:none}}`;
   document.head.appendChild(css);
