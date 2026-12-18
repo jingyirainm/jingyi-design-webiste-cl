@@ -29,6 +29,20 @@ html[data-theme="dark"] .side-intro .si-hl{color:#8ACE00;filter:invert(1) hue-ro
 @media (prefers-reduced-motion:reduce){.nv::before{transition:none}}`;
   document.head.appendChild(css);
 
+  // preview only (?preview=… or a *-preview page): new Independent Practice copy in the sidebar
+  if (/[?&]preview=/.test(location.search) || /-preview\//.test(location.pathname)) {
+    const pv = () => {
+      const si = document.querySelector('.pin-left .side-intro'); if (!si || si.dataset.pv) return; si.dataset.pv = '1';
+      const grp = si.querySelectorAll('.si-grp')[1];
+      if (grp) grp.innerHTML = '<span class="si-lbl">Independent Practice</span>' +
+        '<span><a href="knotboard.html">Knotboard</a>: Building an AI-powered SaaS Workspace for creatives</span>' +
+        '<span><a href="https://rainmelonstudio.com" target="_blank" rel="noopener">Rainmelon Studio</a>: My visual design and art direction Practice</span>';
+      const last = si.lastElementChild;
+      if (last && /Work recognized/.test(last.textContent)) last.innerHTML = 'Work recognized by <span class="si-hl">10+ awards and publication</span>';
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pv); else pv();
+  }
+
   function current(pg) {
     const page = pg || PAGE();
     if (page === 'index' || page === 'list' || page === 'jingyizhang-design') return 'jingyizhang-design.html';
