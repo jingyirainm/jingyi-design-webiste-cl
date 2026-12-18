@@ -25,6 +25,9 @@ html[data-theme="dark"] .nv::before{background:radial-gradient(closest-side,#1c5
 .side-intro a{color:#1d1b18;text-decoration:none}
 .side-intro .si-grp{display:flex;flex-direction:column;gap:.2em}
 .side-intro .si-lbl{font-size:.8em;letter-spacing:.06em;text-transform:uppercase;opacity:.6}
+.side-intro.si-pv>.si-grp:nth-child(3){margin-top:1.5em}
+.side-intro.si-pv>.si-grp,.side-intro.si-pv>span:last-child{font-size:.86em;line-height:1.5}
+.side-intro.si-pv .si-lbl{font-size:.86em}
 html[data-theme="dark"] .side-intro .si-hl{color:#8ACE00;filter:invert(1) hue-rotate(180deg)}
 @media (prefers-reduced-motion:reduce){.nv::before{transition:none}}`;
   document.head.appendChild(css);
@@ -32,7 +35,7 @@ html[data-theme="dark"] .side-intro .si-hl{color:#8ACE00;filter:invert(1) hue-ro
   // preview only (?preview=… or a *-preview page): new Independent Practice copy in the sidebar
   if (/[?&]preview=/.test(location.search) || /-preview\//.test(location.pathname)) {
     const pv = () => {
-      const si = document.querySelector('.pin-left .side-intro'); if (!si || si.dataset.pv) return; si.dataset.pv = '1';
+      const si = document.querySelector('.pin-left .side-intro'); if (!si || si.dataset.pv) return; si.dataset.pv = '1'; si.classList.add('si-pv');
       const grp = si.querySelectorAll('.si-grp')[1];
       if (grp) grp.innerHTML = '<span class="si-lbl">Independent Practice</span>' +
         '<span><a href="knotboard.html">Knotboard</a>: Building an AI-powered SaaS Workspace for creatives</span>' +
